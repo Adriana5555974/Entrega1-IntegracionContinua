@@ -25,7 +25,7 @@ jobs:
       - name: Construir imágenes del proyecto
         run: |
           docker compose pull redis
-          docker compose build servicio-inexistente
+          docker compose build python-app
 
       - name: Ejecutar prueba de integración con Redis
         run: |
