@@ -79,15 +79,23 @@ La opinión sobre las herramientas debe ser personal. Completar con una reflexi�
 
 Pegar aquí el enlace final del video: **Pendiente**. Usar YouTube no listado o OneDrive con acceso para el docente y comprobar el enlace en una ventana privada antes de entregar.
 
-## Evidencias que faltan por reunir
+## Evidencias reunidas y pendientes
 
-- Captura de un commit reciente disparando automáticamente Jenkins.
-- Ejecuciones verdes del workflow actualizado en GitHub Actions y CircleCI, con logs de escritura/lectura de Redis.
-- Un fallo real de una plataforma cloud y el run posterior exitoso tras la corrección.
-- Duraciones medidas para los tres servicios con la misma configuración y prueba.
-- Pantalla del plan/costo de CircleCI en la cuenta usada.
+### Prueba de integración en GitHub Actions
+
+La ejecución automática del commit `c12b6a3` finalizó correctamente. El trabajo tardó 23 segundos y la prueba de integración con Redis, 6 segundos. Redis quedó saludable y la aplicación escribió y leyó el mismo mensaje.
+
+![GitHub Actions muestra la escritura y lectura del dato en Redis](github-actions-redis-test.png)
+
+### Evidencias pendientes
+
+- Captura de un commit reciente que dispare automáticamente Jenkins.
+- Ejecución verde de CircleCI con los registros de escritura y lectura de Redis.
+- Un fallo real de una plataforma cloud y la ejecución posterior exitosa tras corregirlo.
+- Duraciones de Jenkins, GitHub Actions y CircleCI usando la misma configuración y prueba.
+- Captura del plan y costo de CircleCI en la cuenta utilizada.
 - Capturas de los cinco incidentes y sus correcciones.
-- Página de GitHub con tags semánticos y commits a los que apuntan.
+- Página de GitHub con los tags semánticos y los commits asociados.
 - Enlace al video final.
 
 ## Cómo registrar un fallo y su corrección en GitHub Actions
