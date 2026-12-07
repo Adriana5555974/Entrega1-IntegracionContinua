@@ -87,10 +87,18 @@ La ejecución automática del commit `c12b6a3` finalizó correctamente. El traba
 
 ![GitHub Actions muestra la escritura y lectura del dato en Redis](github-actions-redis-test.png)
 
+### Ejecución de CircleCI
+
+CircleCI completó correctamente el flujo del commit `3f02e5d` en 21 segundos. El paso de prueba con Redis tardó 6 segundos y mostró la escritura y lectura del mismo mensaje.
+
+![Ejecución exitosa del pipeline de CircleCI](circleci-build-success.png)
+
+![Registros de escritura y lectura con Redis en CircleCI](circleci-redis-test.png)
+
 ### Evidencias pendientes
 
 - Captura de un commit reciente que dispare automáticamente Jenkins.
-- Ejecución verde de CircleCI con los registros de escritura y lectura de Redis.
+- - Confirmar que CircleCI también se ejecute automáticamente al hacer un push. La primera ejecución se activó mediante API.
 - Un fallo real de una plataforma cloud y la ejecución posterior exitosa tras corregirlo.
 - Duraciones de Jenkins, GitHub Actions y CircleCI usando la misma configuración y prueba.
 - Captura del plan y costo de CircleCI en la cuenta utilizada.
