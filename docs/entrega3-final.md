@@ -97,9 +97,9 @@ CircleCI completó correctamente el flujo del commit `3f02e5d` en 21 segundos. E
 
 ### Disparo automático de CircleCI
 
-El push del commit `54d6811` inició automáticamente la ejecución #2 de CircleCI. El flujo terminó exitosamente en 25 segundos.
+El push del commit `86b07fc` inició automáticamente la ejecución #3 de CircleCI. El pipeline terminó exitosamente en 40 segundos.
 
-![CircleCI ejecuta automáticamente el commit 54d6811](circleci-push-success.png)
+![CircleCI muestra la ejecución automática del commit 86b07fc](circleci-push-trigger.png)
 
 ### Evidencias pendientes
 
