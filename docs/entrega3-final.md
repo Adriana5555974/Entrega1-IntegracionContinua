@@ -1,0 +1,105 @@
+# Entrega final y sustentación
+
+## Criterios de la entrega
+
+Este documento consolida el estado conocido del proyecto para preparar la Entrega 3 y su sustentación. No se presentan como logrados los resultados que aún requieren conexión de una cuenta o evidencia propia.
+
+| Criterio | Estado con la información disponible | Acción para cerrar |
+|---|---|---|
+| Aplicación Python y Redis integrados con Jenkins y disparo automático | Jenkins ya ejecutó la prueba real Python–Redis. Se añadió sondeo SCM cada dos minutos al Jenkinsfile local. | Publicar el cambio y volver a ejecutar el job; esperar hasta dos minutos después de un commit y guardar captura del build automático. |
+| Primer CI en la nube, build, prueba, historial, fallo y corrección | GitHub Actions ya tenía ejecuciones exitosas, pero el workflow previo construía sin hacer la prueba Redis. Se amplió para ejecutar la prueba y limpiar recursos. | Publicar, capturar una ejecución nueva y documentar un fallo real con su corrección. No provocar ni reportar fallos simulados. |
+| Segundo CI en la nube | Se preparó CircleCI como alternativa a Codeship, cuya disponibilidad fue descartada en las recomendaciones del profesor. | Crear/conectar la cuenta a GitHub y habilitar el proyecto; guardar configuración y build real. |
+| Comparación de Jenkins, GitHub Actions y CircleCI | Hay evidencia histórica de una ejecución de Jenkins de 1 min 3 s y de GitHub Actions de 19 s, pero esas ejecuciones no corrían exactamente la misma prueba. CircleCI aún no tiene tiempo medido. | Medir cada pipeline tras ejecutar el mismo flujo; agregar duración, configuración, costo visible del plan y limitaciones. |
+| CHANGELOG y tags semánticos | Se creó CHANGELOG con versiones propuestas 1.0.0, 2.0.0 y 3.0.0. Los tags todavía se deben confirmar/crear en GitHub. | Verificar los commits exactos de cada entrega y crear los tags tras publicar el commit final. |
+| Cinco problemas reales | Se reconstruyeron cinco incidentes que aparecieron durante la instalación y operación. | Reunir una captura real de cada error y de su solución en `docs/evidencias/`. |
+| Responsabilidades y opiniones | El historial y la portada disponible muestran a Adriana del Pilar Salgado Pérez como integrante identificado. | Confirmar si hubo más integrantes y agregar la opinión personal de cada uno. |
+| Documento consolidado | Este material lista los capítulos requeridos; el documento final debe actualizarse con resultados de CircleCI, capturas, comparación y referencias. | Incorporar los datos faltantes al Word/PDF final. |
+| Video de máximo cinco minutos | Aún no se ha proporcionado un enlace de video. | Grabar el flujo completo después de conectar CircleCI y pegar el enlace accesible para el docente. |
+
+## Flujo integrado
+
+```mermaid
+flowchart LR
+    Dev[Integrante cambia código y publica commit] --> GH[GitHub main]
+    GH -->|webhook/SCM polling| J[Jenkins Windows local]
+    GH -->|push y pull request| GA[GitHub Actions cloud]
+    GH -->|push y pull request al conectar el proyecto| CC[CircleCI cloud]
+    J --> Build1[Validar Compose y construir Python]
+    GA --> Build2[Validar Compose y construir Python]
+    CC --> Build3[Validar Compose y construir Python]
+    Build1 --> Redis1[Redis + prueba SET/GET]
+    Build2 --> Redis2[Redis + prueba SET/GET]
+    Build3 --> Redis3[Redis + prueba SET/GET]
+    Redis1 --> Clean1[Limpiar recursos de la ejecución]
+    Redis2 --> Clean2[Limpiar recursos de la ejecución]
+    Redis3 --> Clean3[Limpiar recursos de la ejecución]
+```
+
+El equipo Windows no recibe tráfico entrante desde GitHub. Por eso Jenkins usa sondeo SCM (polling). GitHub Actions y CircleCI ejecutan en sus agentes Linux administrados por las plataformas y no necesitan acceso al equipo local.
+
+## Enlaces del proyecto
+
+- Repositorio: https://github.com/Adriana5555974/Entrega1-IntegracionContinua
+- GitHub Actions: https://github.com/Adriana5555974/Entrega1-IntegracionContinua/actions
+- CircleCI: pendiente de conectar el repositorio y copiar la URL del proyecto.
+- Jenkins local: http://localhost:8080/job/Entrega2-Jenkins/ (disponible solo en el equipo donde corre Jenkins; mostrar capturas en el documento y el video).
+
+## Servicios de CI y comparación
+
+| Servicio | Ejecutor y configuración | Duración observada | Costo para este trabajo | Estado |
+|---|---|---:|---|---|
+| Jenkins | Controlador y agente Windows local; Docker Desktop; `Jenkinsfile`; sondeo de SCM cada dos minutos. | 1 min 3 s en el build #1 compartido. | Sin costo de licencia reportado; usa el equipo y consumo eléctrico local. | Prueba real exitosa; falta evidencia de disparo automático por el nuevo trigger. |
+| GitHub Actions | Agente Linux administrado; workflow en `.github/workflows/ci.yml`. | 19 s en una ejecución anterior que construía la imagen; no incluía el flujo completo de integración actualizado. | El repositorio es público y GitHub indica que los runners estándar alojados son gratuitos para repositorios públicos. | Hay historial exitoso anterior; falta ejecutar y medir la versión actual que prueba Redis. |
+| CircleCI | Agente Linux `machine` con Docker Compose; configuración en `.circleci/config.yml`. | Pendiente de medición real. | El precio vigente depende del plan/uso; en Free hay créditos mensuales limitados. Verificar el plan mostrado en la cuenta al conectar el proyecto. | Configuración preparada; falta autorizar la conexión y generar ejecuciones reales. |
+
+La comparación preliminar no es todavía una medición equivalente: el Jenkins build #1 ejecutó build e integración, mientras que el run de Actions de 19 s correspondía al workflow anterior que solo validaba Compose y construía la imagen. No concluir que una plataforma es más rápida hasta medir el mismo flujo en las tres.
+
+## Historial de cambios
+
+El `CHANGELOG.md` resume las entregas por versiones propuestas. La evidencia final debe mostrar los tags `v1.0.0`, `v2.0.0` y `v3.0.0` en GitHub y enlazarlos a los commits correctos. Confirmar el historial real en **GitHub → Código → Historial** antes de asignar cada tag.
+
+## Problemas reales y soluciones
+
+Las cinco filas reconstruidas están en [`problemas-y-soluciones.md`](problemas-y-soluciones.md). En el documento final, para cada una se incluirá: mensaje del error, causa, solución, medida preventiva y una captura del error/corrección. Las causas que no son explícitas en los registros están señaladas como inferencias.
+
+## Responsabilidades y opiniones
+
+La evidencia disponible identifica a Adriana del Pilar Salgado Pérez como integrante. El historial de commits permite verificar su participación en el repositorio. Si solo participa una integrante, documentar su responsabilidad en la aplicación, contenedores, pipelines, pruebas, documentación y sustentación.
+
+La opinión sobre las herramientas debe ser personal. Completar con una reflexión propia y concreta: facilidad de configuración, visibilidad de errores, diferencias entre agente local y agentes cloud, límites de costo, y cuál elegiría para el proyecto y por qué. No se atribuyen opiniones a integrantes sin su validación.
+
+## Plan de sustentación en video, máximo cinco minutos
+
+1. **0:00–0:30 — Contexto:** presentar el repositorio y el propósito del sistema Python–Redis.
+2. **0:30–1:10 — Docker:** mostrar `docker-compose.yml`, la red, el volumen y la prueba de escritura/lectura.
+3. **1:10–2:00 — Jenkins:** realizar un cambio pequeño de texto en `app.py`, publicarlo y mostrar cómo SCM polling detecta el cambio, el build y la consola.
+4. **2:00–3:10 — CI en la nube:** mostrar GitHub Actions y CircleCI ejecutando el mismo build/prueba y sus resultados.
+5. **3:10–4:10 — Fallo y corrección:** mostrar el fallo real documentado y el commit que lo corrige; explicar causa y prevención.
+6. **4:10–5:00 — Comparación y cierre:** mencionar tiempos medidos, límites/costo, versiones y una conclusión personal.
+
+Pegar aquí el enlace final del video: **Pendiente**. Usar YouTube no listado o OneDrive con acceso para el docente y comprobar el enlace en una ventana privada antes de entregar.
+
+## Evidencias que faltan por reunir
+
+- Captura de un commit reciente disparando automáticamente Jenkins.
+- Ejecuciones verdes del workflow actualizado en GitHub Actions y CircleCI, con logs de escritura/lectura de Redis.
+- Un fallo real de una plataforma cloud y el run posterior exitoso tras la corrección.
+- Duraciones medidas para los tres servicios con la misma configuración y prueba.
+- Pantalla del plan/costo de CircleCI en la cuenta usada.
+- Capturas de los cinco incidentes y sus correcciones.
+- Página de GitHub con tags semánticos y commits a los que apuntan.
+- Enlace al video final.
+
+## Cómo registrar un fallo y su corrección en GitHub Actions
+
+Cuando CircleCI ya esté conectado y la integración aprobada para la rama, crear una rama temporal `demo-fallo-ci` para no dañar `main`. Cambiar solo en esa rama la etapa de construcción para pedir temporalmente un servicio Compose inexistente, publicar el commit y guardar el run fallido real de GitHub Actions. Luego corregir esa línea para volver a construir `python-app`, publicar un segundo commit en la misma rama y guardar el run exitoso. No mantener el error intencional en `main`; borrar la rama de demostración después de capturar ambas ejecuciones si ya no se necesita. Registrar commit, fecha, duración, mensaje de error y enlace a ambos runs en el informe.
+
+## Referencias
+
+- CircleCI. (s. f.). *Installing and using Docker Compose*. https://circleci.com/docs/guides/execution-managed/docker-compose/
+- CircleCI. (s. f.). *Sign up and try CircleCI*. https://circleci.com/docs/guides/getting-started/first-steps/
+- CircleCI. (s. f.). *CircleCI plans overview*. https://circleci.com/docs/guides/plans-pricing/plan-free/
+- GitHub. (s. f.). *Billing and usage for GitHub Actions*. https://docs.github.com/en/actions/concepts/billing-and-usage
+- Jenkins. (s. f.). *Pipeline syntax*. https://www.jenkins.io/doc/book/pipeline/syntax/
+- Jenkins. (s. f.). *Getting started with Pipeline*. https://www.jenkins.io/doc/book/pipeline/getting-started/
+- Repositorio del proyecto. (2026). *Entrega1-IntegracionContinua*. https://github.com/Adriana5555974/Entrega1-IntegracionContinua

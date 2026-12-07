@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    name: Validar Compose y construir aplicación
+    name: Construir y probar Python con Redis
     runs-on: ubuntu-latest
     steps:
       - name: Obtener el código
@@ -26,3 +26,12 @@ jobs:
         run: |
           docker compose pull redis
           docker compose build python-app
+
+      - name: Ejecutar prueba de integración con Redis
+        run: |
+          docker compose up -d redis
+          docker compose run --rm python-app
+
+      - name: Limpiar recursos de Compose
+        if: always()
+        run: docker compose down --volumes --remove-orphans

@@ -57,7 +57,7 @@ El prefijo de red y volumen se deriva del nombre del proyecto Compose. Consulta 
 
 ## GitHub Actions
 
-El workflow está en [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Puedes consultar cada ejecución en la pestaña **Actions** del repositorio. El workflow valida la configuración, descarga Redis y construye la imagen de Python; no publica imágenes en un registro.
+El workflow está en [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Puedes consultar cada ejecución en la pestaña **Actions** del repositorio. El flujo valida la configuración, construye la imagen, ejecuta la aplicación contra Redis y limpia los recursos temporales; no publica imágenes en un registro.
 
 ## Archivos de configuración
 
@@ -72,3 +72,19 @@ El workflow está en [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Pue
 - [Dockerfile: buenas prácticas](https://docs.docker.com/build/building/best-practices/)
 - [Redis: persistencia](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
 - [GitHub Actions](https://docs.github.com/actions)
+
+## Entrega 2: Jenkins
+
+La guía de implementación y configuración está en [`docs/entrega2-jenkins.md`](docs/entrega2-jenkins.md). El pipeline declarativo que valida Compose, construye la aplicación y prueba la comunicación con Redis está en [`Jenkinsfile`](Jenkinsfile).
+
+## Entrega final: CI integrado
+
+El proyecto integra tres ejecutores de CI: Jenkins en el equipo Windows y dos servicios en la nube, GitHub Actions y CircleCI. Los tres validan Docker Compose, construyen la imagen Python y ejecutan la prueba de escritura/lectura con Redis. Jenkins consulta cambios de SCM cada dos minutos cuando no es posible recibir un webhook desde el equipo local.
+
+- GitHub Actions: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+- CircleCI: [`.circleci/config.yml`](.circleci/config.yml)
+- Historial de versiones: [`CHANGELOG.md`](CHANGELOG.md)
+- Incidentes reales y sus soluciones: [`docs/problemas-y-soluciones.md`](docs/problemas-y-soluciones.md)
+- Guía de cierre, comparación y sustentación: [`docs/entrega3-final.md`](docs/entrega3-final.md)
+
+CircleCI debe conectarse al repositorio GitHub desde la cuenta de la integrante antes de que se generen ejecuciones. Los tiempos de esa plataforma y el enlace del video se agregan después de una ejecución y grabación reales.

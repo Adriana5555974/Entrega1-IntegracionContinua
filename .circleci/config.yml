@@ -1,0 +1,33 @@
+version: 2.1
+
+jobs:
+  build-and-test:
+    machine:
+      image: ubuntu-2204:current
+    steps:
+      - checkout
+      - run:
+          name: Preparar variables de ejemplo
+          command: cp .env.example .env
+      - run:
+          name: Validar Docker Compose
+          command: docker compose config --quiet
+      - run:
+          name: Construir la aplicación
+          command: |
+            docker compose pull redis
+            docker compose build python-app
+      - run:
+          name: Probar escritura y lectura con Redis
+          command: |
+            docker compose up -d redis
+            docker compose run --rm python-app
+      - run:
+          name: Limpiar contenedores, red y volumen temporal
+          command: docker compose down --volumes --remove-orphans
+          when: always
+
+workflows:
+  build-and-test:
+    jobs:
+      - build-and-test

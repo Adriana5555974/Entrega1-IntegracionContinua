@@ -64,7 +64,7 @@ El agente necesita conectividad con el repositorio. Este proyecto es público, p
 4. Configura la rama `*/main` y la ruta del script `Jenkinsfile`.
 5. Guarda y ejecuta **Build Now**.
 
-Para ejecutar automáticamente al recibir cambios, configura un webhook desde GitHub hacia una URL Jenkins alcanzable y protegida. Para un Jenkins local no accesible desde Internet, utiliza **Poll SCM** o ejecución manual; no abras el servicio a Internet sin una configuración de acceso segura.
+El `Jenkinsfile` configura `pollSCM('H/2 * * * *')`, por lo que Jenkins revisa la rama SCM aproximadamente cada dos minutos y ejecuta el pipeline al detectar cambios. Después de publicar y ejecutar el pipeline al menos una vez, comprueba el disparo con un commit nuevo y guarda una captura del build automático. Para este Jenkins local no se expone el controlador a Internet.
 
 ## Flujo del `Jenkinsfile`
 
@@ -100,28 +100,6 @@ Agregar capturas reales a `docs/evidencias/` y enlazarlas aquí:
 5. Historial de ejecuciones de Jenkins.
 
 Las capturas deben corresponder a una ejecución real. No se incluyen resultados simulados.
-
-### Ejecución exitosa del pipeline
-
-![Jenkins muestra la ejecución exitosa](jenkins-build-success.png)
-
-### Prueba de comunicación con Redis
-
-![Jenkins muestra la escritura y lectura del dato en Redis](jenkins-prueba-redis.png)
-
-### Panel principal de Jenkins
-
-![Panel principal con el pipeline](jenkins-dashboard.png)
-
-### Historial de ejecuciones
-
-![Ejecución número 1 exitosa](jenkins-build-history.png)
-
-### Configuración del pipeline desde GitHub
-
-![Repositorio configurado en Jenkins](jenkins-config-scm-repo.png)
-
-![Rama y ruta Jenkinsfile configuradas](jenkins-config-scm-branch.png)
 
 ## Referencias oficiales
 
