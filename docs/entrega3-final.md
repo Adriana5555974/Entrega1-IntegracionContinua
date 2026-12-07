@@ -101,6 +101,16 @@ El push del commit `86b07fc` inició automáticamente la ejecución #3 de Circle
 
 ![CircleCI muestra la ejecución automática del commit 86b07fc](circleci-push-trigger.png)
 
+### Fallo y corrección en GitHub Actions
+
+En la rama temporal `demo-fallo-ci`, el commit `8b58f0e` falló porque solicitaba el servicio inexistente `servicio-inexistente`. Se corrigió la configuración para volver a construir `python-app`; el commit `a5bbedd` terminó exitosamente en 24 segundos.
+
+![Ejecución fallida en la rama demo-fallo-ci](github-actions-fallo-run.png)
+
+![Registro que muestra el servicio inexistente](github-actions-fallo-log.png)
+
+![Ejecución exitosa después de corregir el pipeline](github-actions-correccion-run.png)
+
 ### Evidencias pendientes
 
 - Captura de un commit reciente que dispare automáticamente Jenkins.
