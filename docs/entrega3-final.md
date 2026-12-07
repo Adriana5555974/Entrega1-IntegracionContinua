@@ -95,6 +95,12 @@ CircleCI completó correctamente el flujo del commit `3f02e5d` en 21 segundos. E
 
 ![Registros de escritura y lectura con Redis en CircleCI](circleci-redis-test.png)
 
+### Disparo automático de CircleCI
+
+El push del commit `54d6811` inició automáticamente la ejecución #2 de CircleCI. El flujo terminó exitosamente en 25 segundos.
+
+![CircleCI ejecuta automáticamente el commit 54d6811](circleci-push-success.png)
+
 ### Evidencias pendientes
 
 - Captura de un commit reciente que dispare automáticamente Jenkins.
