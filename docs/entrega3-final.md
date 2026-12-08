@@ -126,6 +126,16 @@ En la rama temporal `demo-fallo-ci`, el commit `8b58f0e` falló porque solicitab
 
 Cuando CircleCI ya esté conectado y la integración aprobada para la rama, crear una rama temporal `demo-fallo-ci` para no dañar `main`. Cambiar solo en esa rama la etapa de construcción para pedir temporalmente un servicio Compose inexistente, publicar el commit y guardar el run fallido real de GitHub Actions. Luego corregir esa línea para volver a construir `python-app`, publicar un segundo commit en la misma rama y guardar el run exitoso. No mantener el error intencional en `main`; borrar la rama de demostración después de capturar ambas ejecuciones si ya no se necesita. Registrar commit, fecha, duración, mensaje de error y enlace a ambos runs en el informe.
 
+### Ejecución automática de Jenkins
+
+La ejecución #5 detectó cambios en el repositorio, obtuvo el commit de la fusión y terminó correctamente.
+
+![Jenkins detecta cambios en el repositorio](jenkins-auto-inicio.png)
+
+![Jenkins obtiene el commit de main](jenkins-auto-checkout.png)
+
+![Ejecución de Jenkins finalizada con éxito](jenkins-auto-exito.png)
+
 ## Referencias
 
 - CircleCI. (s. f.). *Installing and using Docker Compose*. https://circleci.com/docs/guides/execution-managed/docker-compose/
