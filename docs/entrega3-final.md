@@ -58,6 +58,8 @@ El equipo Windows no recibe tráfico entrante desde GitHub. Por eso Jenkins usa 
 
 Las tres plataformas ejecutaron el mismo commit (`e185a39`) y la prueba de integración con Redis. En esta medición, Jenkins tardó 18 s, CircleCI 23 s y GitHub Actions 25 s. Es una sola ejecución por plataforma; los tiempos pueden variar según la carga del agente.
 
+![Ejecución #8 de Jenkins sobre el commit e185a39, finalizada en 18 segundos](jenkins-medicion-e185a39.png)
+
 ## Historial de cambios
 
 El `CHANGELOG.md` resume las entregas por versiones propuestas. La evidencia final debe mostrar los tags `v1.0.0`, `v2.0.0` y `v3.0.0` en GitHub y enlazarlos a los commits correctos. Confirmar el historial real en **GitHub → Código → Historial** antes de asignar cada tag.
