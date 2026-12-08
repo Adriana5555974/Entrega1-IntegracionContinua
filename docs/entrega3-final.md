@@ -66,7 +66,18 @@ El `CHANGELOG.md` resume las entregas por versiones propuestas. La evidencia fin
 
 ## Problemas reales y soluciones
 
-Las cinco filas reconstruidas están en [`problemas-y-soluciones.md`](problemas-y-soluciones.md). En el documento final, para cada una se incluirá: mensaje del error, causa, solución, medida preventiva y una captura del error/corrección. Las causas que no son explícitas en los registros están señaladas como inferencias.
+La tabla detallada de los cinco incidentes está en [problemas-y-soluciones.md](problemas-y-soluciones.md). Las evidencias disponibles se enlazan aquí. Las capturas que no se conservaron se indican como pendientes; no se sustituyen por imágenes de otros errores.
+
+| Caso | Evidencia disponible |
+|---|---|
+| Agente de Jenkins fuera de línea y reconexión | [Consola de la ejecución #2: agente fuera de línea](evidencias-incidentes/01-agente-fuera-de-linea.png) · [Registro del nodo: agente conectado](evidencias-incidentes/01-agente-conectado.png) |
+| Error de PowerShell con `&` | Pendiente: no se encontró la captura original del error. |
+| Java 17 y `JAVA_HOME` | Pendiente: no se encontraron las capturas originales de las versiones. |
+| Git ejecutado fuera del repositorio | Pendiente: no se encontró la captura original del error y la corrección. |
+| Error de `pathspec` al agregar capturas | Pendiente: no se encontró la captura original del error. |
+| Fallo controlado de GitHub Actions y corrección | [Ejecución fallida](evidencias-incidentes/github-actions-fallo-run.png) · [Detalle del error](evidencias-incidentes/github-actions-fallo-log.png) · [Ejecución corregida](evidencias-incidentes/github-actions-correccion-run.png) |
+
+La captura de [detección automática de cambios en Jenkins](evidencias-incidentes/jenkins-deteccion-cambios.png) documenta el disparo de una ejecución, no un error.
 
 ## Responsabilidades y opiniones
 
