@@ -48,11 +48,15 @@ El equipo Windows no recibe tráfico entrante desde GitHub. Por eso Jenkins usa 
 
 | Servicio | Ejecutor y configuración | Duración observada | Costo para este trabajo | Estado |
 |---|---|---:|---|---|
-| Jenkins | Controlador y agente Windows local; Docker Desktop; `Jenkinsfile`; sondeo de SCM cada dos minutos. | 1 min 3 s en el build #1 compartido. | Sin costo de licencia reportado; usa el equipo y consumo eléctrico local. | Prueba real exitosa; falta evidencia de disparo automático por el nuevo trigger. |
-| GitHub Actions | Agente Linux administrado; workflow en `.github/workflows/ci.yml`. | 19 s en una ejecución anterior que construía la imagen; no incluía el flujo completo de integración actualizado. | El repositorio es público y GitHub indica que los runners estándar alojados son gratuitos para repositorios públicos. | Hay historial exitoso anterior; falta ejecutar y medir la versión actual que prueba Redis. |
-| CircleCI | Agente Linux `machine` con Docker Compose; configuración en `.circleci/config.yml`. | Pendiente de medición real. | El precio vigente depende del plan/uso; en Free hay créditos mensuales limitados. Verificar el plan mostrado en la cuenta al conectar el proyecto. | Configuración preparada; falta autorizar la conexión y generar ejecuciones reales. |
+| Jenkins | Agente Windows local, Docker Desktop y Jenkinsfile. | 18 s (ejecución #8, commit `e185a39`). | Sin costo de licencia reportado; usa el equipo y su consumo eléctrico. | Exitosa; activada al detectar un cambio en el repositorio. |
+| GitHub Actions | Agente Linux administrado; `.github/workflows/ci.yml`. | 25 s (ejecución #17, commit `e185a39`). | Pendiente de registrar según el plan y uso de la cuenta. | Exitosa. |
+| CircleCI | Agente Linux; `.circleci/config.yml`. | 23 s (ejecución #9, commit `e185a39`). | Plan Gratis; periodo mostrado: 77 de 30.000 créditos usados, 29.923 restantes (4 min). | Exitosa. |
 
-La comparación preliminar no es todavía una medición equivalente: el Jenkins build #1 ejecutó build e integración, mientras que el run de Actions de 19 s correspondía al workflow anterior que solo validaba Compose y construía la imagen. No concluir que una plataforma es más rápida hasta medir el mismo flujo en las tres.
+![Uso de créditos de CircleCI en el periodo mostrado](circleci-plan-usage.png)
+
+![Plan Gratis de CircleCI y créditos disponibles](circleci-plan-free.png)
+
+Las tres plataformas ejecutaron el mismo commit (`e185a39`) y la prueba de integración con Redis. En esta medición, Jenkins tardó 18 s, CircleCI 23 s y GitHub Actions 25 s. Es una sola ejecución por plataforma; los tiempos pueden variar según la carga del agente.
 
 ## Historial de cambios
 
