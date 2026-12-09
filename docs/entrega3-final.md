@@ -14,8 +14,7 @@
 
 [Agente fuera de línea](evidencias-incidentes/01-agente-fuera-de-linea.png) · [Agente conectado](evidencias-incidentes/01-agente-conectado.png) · [Medición del build #8](jenkins-medicion-e185a39.png)
 
-- [Video de sustentación en OneDrive](https://poligran-my.sharepoint.com/:v:/r/personal/adesalgado_poligran_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fadesalgado_poligran_edu_co%2FDocuments%2FVIDEO_ENTREGA_FINAL_INTEGRACION_CONTINUA.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&share=cQpnYkAyHeTZR59oCxOjQh46EgUDFxmDh9kW5vklJNOc0Z1B1w) (comprobar que el docente tenga acceso).
-
+- [Video de sustentación en OneDrive](https://poligran-my.sharepoint.com/:v:/r/personal/adesalgado_poligran_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fadesalgado_poligran_edu_co%2FDocuments%2FVIDEO_ENTREGA_FINAL_INTEGRACION_CONTINUA.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&share=cQpnYkAyHeTZR59oCxOjQh46EgUDFxmDh9kW5vklJNOc0Z1B1w) 
 ## Resumen
 
 El proyecto integra una aplicación Python con Redis mediante Docker Compose. Jenkins, GitHub Actions y CircleCI validan la configuración, construyen la aplicación, levantan Redis, prueban escritura y lectura, y limpian los recursos temporales. El código, los workflows, el historial de cambios y las evidencias se encuentran en el repositorio enlazado.
