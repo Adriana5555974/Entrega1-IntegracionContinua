@@ -163,6 +163,10 @@ La ejecución #5 detectó cambios en el repositorio, obtuvo el commit de la fusi
 
 ![Ejecución de Jenkins finalizada con éxito](jenkins-auto-exito.png)
 
+## Video de sustentación
+
+[Ver video de sustentación](https://poligran-my.sharepoint.com/:v:/r/personal/adesalgado_poligran_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fadesalgado_poligran_edu_co%2FDocuments%2FVIDEO_ENTREGA_FINAL_INTEGRACION_CONTINUA.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&share=cQpnYkAyHeTZR59oCxOjQh46EgUDFxmDh9kW5vklJNOc0Z1B1w)
+
 ## Referencias
 
 - CircleCI. (s. f.). *Installing and using Docker Compose*. https://circleci.com/docs/guides/execution-managed/docker-compose/
