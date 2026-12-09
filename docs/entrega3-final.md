@@ -81,6 +81,16 @@ La captura de [detección automática de cambios en Jenkins](evidencias-incident
 
 ## Responsabilidades y opiniones
 
+### Responsabilidades
+
+| Integrante | Responsabilidades realizadas |
+|---|---|
+| Adriana del Pilar Salgado Pérez | Configuré y ejecuté los flujos de integración continua con GitHub Actions, CircleCI y Jenkins. Preparé las pruebas de integración con Redis y Docker, revisé los registros de ejecuciones exitosas y fallidas, corregí errores del pipeline y reuní la documentación y las evidencias del proyecto. |
+
+### Opinión personal
+
+La práctica permitió comparar tres servicios de integración continua con el mismo proyecto. GitHub Actions se integra directamente con el repositorio; CircleCI ofrece una ejecución alojada en la nube; Jenkins permite configurar un agente local y controlar su entorno, aunque requiere más preparación. Las tres plataformas completaron la prueba con Redis. Los tiempos registrados sirven como referencia de estas ejecuciones y pueden variar según el agente y la carga del servicio.
+
 La evidencia disponible identifica a Adriana del Pilar Salgado Pérez como integrante. El historial de commits permite verificar su participación en el repositorio. Si solo participa una integrante, documentar su responsabilidad en la aplicación, contenedores, pipelines, pruebas, documentación y sustentación.
 
 La opinión sobre las herramientas debe ser personal. Completar con una reflexión propia y concreta: facilidad de configuración, visibilidad de errores, diferencias entre agente local y agentes cloud, límites de costo, y cuál elegiría para el proyecto y por qué. No se atribuyen opiniones a integrantes sin su validación.
