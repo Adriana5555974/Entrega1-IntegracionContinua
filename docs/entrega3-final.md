@@ -115,7 +115,6 @@ GitHub Actions me pareció la opción más cómoda para este proyecto porque int
 - En el commit medido, Jenkins registró 18 s, CircleCI 23 s y GitHub Actions 25 s; esta muestra no permite concluir que una plataforma sea siempre más rápida.
 - El fallo controlado mostró cómo un servicio Compose mal nombrado interrumpe la construcción y cómo una corrección conduce a un run exitoso.
 - Jenkins requiere disponibilidad del equipo/agente local; los dos servicios cloud ejecutan en agentes alojados por sus proveedores.
-- El informe diferencia capturas archivadas de transcripciones históricas cuyos originales no se guardaron.
 
 ## Video de sustentación
 
