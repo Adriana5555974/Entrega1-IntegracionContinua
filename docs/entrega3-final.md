@@ -121,7 +121,6 @@ GitHub Actions me pareció la opción más cómoda para este proyecto porque int
 
 [Ver video de sustentación en OneDrive](https://poligran-my.sharepoint.com/:v:/r/personal/adesalgado_poligran_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fadesalgado_poligran_edu_co%2FDocuments%2FVIDEO_ENTREGA_FINAL_INTEGRACION_CONTINUA.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&share=cQpnYkAyHeTZR59oCxOjQh46EgUDFxmDh9kW5vklJNOc0Z1B1w)
 
-El requisito del profesor indica una duración máxima de cinco minutos y acceso para el docente. No se incluyen marcas de tiempo del recorrido en el documento.
 
 ## Referencias
 
