@@ -87,4 +87,4 @@ El proyecto integra tres ejecutores de CI: Jenkins en el equipo Windows y dos se
 - Incidentes reales y sus soluciones: [`docs/problemas-y-soluciones.md`](docs/problemas-y-soluciones.md)
 - Guía de cierre, comparación y sustentación: [`docs/entrega3-final.md`](docs/entrega3-final.md)
 
-CircleCI debe conectarse al repositorio GitHub desde la cuenta de la integrante antes de que se generen ejecuciones. Los tiempos de esa plataforma y el enlace del video se agregan después de una ejecución y grabación reales.
+
